@@ -53,19 +53,6 @@ jobs:
         run: |
           HOST="$(printf '%s' "$EC2_HOST" | tr -d ' \t\r\n')"
           USER_NAME="$(printf '%s' "$EC2_USER" | tr -d ' \t\r\n')"
-
-          echo "Secret format check (values stay hidden):"
-          if [[ "$HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "- EC2_HOST: valid IPv4 format (length ${#HOST})"
-          else
-            echo "- EC2_HOST: NOT a plain IPv4 address (length ${#HOST})"
-            exit 1
-          fi
-
-          echo "- EC2_USER: length ${#USER_NAME}"
-          KEY_LINES="$(printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' | wc -l)"
-          echo "- EC2_SSH_KEY: $KEY_LINES lines"
-
           mkdir -p ~/.ssh
           printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key

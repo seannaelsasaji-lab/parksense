@@ -158,7 +158,8 @@ function App() {
         )}
 
         <footer className="footer">
-          ParkSense • React + Express + MongoDB • Containerised with Docker
+          ParkSense • React + Express + MongoDB • Auto-deployed via GitHub
+          Actions to AWS EC2
         </footer>
       </div>
     </div>
